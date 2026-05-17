@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lee Seungjune — Art Critic & Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --white: #f4f1ec;
+    --grey: #888;
+    --line: rgba(13,13,13,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.6rem 4rem;
+    mix-blend-mode: multiply;
+  }
+  nav .logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.4rem;
+  }
+  nav ul a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--black);
+    opacity: 0.55;
+    transition: opacity 0.2s;
+  }
+  nav ul a:hover { opacity: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding: 0 4rem 5rem;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-left { padding-bottom: 0.5rem; }
+  .hero-name {
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.2s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .hero-sub {
+    margin-top: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+    color: var(--grey);
+  }
+  .hero-right {
+    text-align: right;
+    padding-bottom: 0.2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-quote {
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--black);
+    opacity: 0.65;
+    max-width: 34ch;
+    margin-left: auto;
+  }
+  .hero-index {
+    position: absolute;
+    bottom: 5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    opacity: 0;
+    animation: fadeUp 1s ease 1s forwards;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-index::before, .hero-index::after {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--grey);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 3.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ── STATEMENT ── */
+  #statement .content {
+    max-width: 60ch;
+    margin: 0 auto;
+    text-align: center;
+  }
+  #statement blockquote {
+    font-size: 1.45rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--black);
+  }
+  #statement .keywords {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+  }
+  #statement .keyword {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    border: 1px solid var(--line);
+    padding: 0.35rem 0.9rem;
+  }
+
+  /* ── WRITINGS ── */
+  #writings .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .writing-item {
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .writing-item:hover {
+    background: rgba(13,13,13,0.03);
+  }
+  .writing-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding-top: 0.3rem;
+  }
+  .writing-title {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* ── EXHIBITIONS ── */
+  #exhibitions .list { border-top: 1px solid var(--line); }
+  .expo-item {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    gap: 2rem;
+    align-items: baseline;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: opacity 0.2s;
+  }
+  .expo-item:hover { opacity: 0.6; }
+  .expo-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--grey);
+    letter-spacing: 0.06em;
+  }
+  .expo-title { font-size: 1.05rem; font-style: italic; }
+  .expo-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-align: right;
+  }
+  .expo-venue {
+    font-size: 0.88rem;
+    color: var(--grey);
+    margin-top: 0.2rem;
+  }
+
+  /* ── EDUCATION ── */
+  #education .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 6rem;
+    border-top: 1px solid var(--line);
+  }
+  .edu-item {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .edu-degree {
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+  .edu-school {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+  .edu-focus {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--grey);
+    margin-top: 0.4rem;
+  }
+
+  /* ── CULTURAL ── */
+  #cultural .act-list { border-top: 1px solid var(--line); }
+  .act-item {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 2rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .act-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--grey);
+  }
+  .act-desc { font-size: 1rem; }
+
+  /* ── PUBLICATIONS ── */
+  #publications .pub-list { border-top: 1px solid var(--line); }
+  .pub-item {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 2rem;
+  }
+  .pub-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--grey);
+    padding-top: 0.25rem;
+  }
+  .pub-title {
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.55;
+  }
+  .pub-meta {
+    margin-top: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    border-bottom: none;
+  }
+  .contact-name {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .contact-name em { font-style: italic; }
+  .contact-info { }
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+  .contact-line a {
+    color: var(--black);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .contact-line a:hover { border-color: var(--black); }
+  .contact-lbl {
+    color: var(--grey);
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    min-width: 3.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+  footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1.4rem 1.8rem; }
+    nav ul { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 8rem 1.8rem 4rem; min-height: auto; }
+    .hero-right { text-align: left; margin-top: 2.5rem; }
+    .hero-quote { margin-left: 0; }
+    section { padding: 4rem 1.8rem; }
+    #contact { grid-template-columns: 1fr; }
+    #education .edu-grid { grid-template-columns: 1fr; }
+    .expo-item { grid-template-columns: 4rem 1fr; gap: 1rem; }
+    .expo-role { display: none; }
+    footer { padding: 1.5rem 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#hero">Lee Seungjune</a>
+  <ul>
+    <li><a href="#writings">Writings</a></li>
+    <li><a href="#exhibitions">Exhibitions</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <h1 class="hero-name">Lee<br><em>Seungjune</em></h1>
+    <p class="hero-sub">Art Critic &nbsp;·&nbsp; Curator &nbsp;·&nbsp; Researcher &nbsp;·&nbsp; b.1994, Seoul</p>
+  </div>
+  <div class="hero-right">
+    <p class="hero-quote">"From the vile to the sacred, I tread the long path toward understanding humanity. On this journey, only the love of wisdom has sustained me."</p>
+  </div>
+  <div class="hero-index">scroll</div>
+</section>
+
+<!-- STATEMENT -->
+<section id="statement">
+  <div class="section-label">Statement</div>
+  <div class="content reveal">
+    <blockquote>
+      "I understand art as a field of communication and reflection where human perception and social relations intersect. Through artistic practice, I seek to address the problems of human cognition, language, communication, and disconnection."
+    </blockquote>
+    <div class="keywords">
+      <span class="keyword">Lifeworld</span>
+      <span class="keyword">Communication</span>
+      <span class="keyword">Participation</span>
+      <span class="keyword">Philosophy of Technology</span>
+      <span class="keyword">Media Aesthetics</span>
+    </div>
+  </div>
+</section>
+
+<!-- WRITINGS -->
+<section id="writings">
+  <div class="section-label">Writings</div>
+  <div class="grid reveal">
+
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">Kim Jiwoo: The Blind Women</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">Roh Chaeyeon: Transeunt</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">Suzy HAM: Le moi-peau</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">SNUMoA: Art, the Failed Myth</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">Suki Seokyeong Kang: MARCH</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">Jung Kunwoo: Ragnarok</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">Vicky Kim: Kaput</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">Lim Choongsup: Stroke</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Review</span>
+      <span class="writing-title">Jung Jihyun: Hangdog</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Statement</span>
+      <span class="writing-title">Kim Hyebeen, Lim Sebeen, Choi Hwayoung: Self-Clipper</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Statement</span>
+      <span class="writing-title">Kim Kiwoong, Park Junho, Song Woosock, Hong Hyunseok: Variable</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Statement</span>
+      <span class="writing-title">Lee Yeju: Mimicking Eternity</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Statement</span>
+      <span class="writing-title">Park Yubin: A Swell Within</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Statement</span>
+      <span class="writing-title">Kim Soyoung: A Language of Flesh and Shells</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Criticism</span>
+      <span class="writing-title">Moon Soomin: Where My Feelings Stay</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Criticism</span>
+      <span class="writing-title">Kim Yoorim: You-Who Saw Me First</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Research</span>
+      <span class="writing-title">Artistic Fever: Desire in the Age of Social Media</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Research</span>
+      <span class="writing-title">Nanjido·Meta-Vox 40: Archive Research</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Essay</span>
+      <span class="writing-title">Intellectual Desire in Consumer Society</span>
+    </div>
+    <div class="writing-item">
+      <span class="writing-type">Essay</span>
+      <span class="writing-title">For All Artists — Texts Project: Idea Pocket</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXHIBITIONS -->
+<section id="exhibitions">
+  <div class="section-label">Exhibition &amp; Research</div>
+  <div class="list reveal">
+
+    <div class="expo-item">
+      <span class="expo-year">2024</span>
+      <div>
+        <div class="expo-title">A Language of Flesh and Shells</div>
+        <div class="expo-venue">Kim Soyoung &nbsp;·&nbsp; CDA Gallery</div>
+      </div>
+      <span class="expo-role">Statement</span>
+    </div>
+
+    <div class="expo-item">
+      <span class="expo-year">2025</span>
+      <div>
+        <div class="expo-title">You-Who Saw Me First</div>
+        <div class="expo-venue">Kim Yoorim &nbsp;·&nbsp; Gallery Inn HQ</div>
+      </div>
+      <span class="expo-role">Criticism + Statement</span>
+    </div>
+
+    <div class="expo-item">
+      <span class="expo-year">2025</span>
+      <div>
+        <div class="expo-title">Where My Feelings Stay</div>
+        <div class="expo-venue">Moon Soomin &nbsp;·&nbsp; Kwangdong Pharma Co.</div>
+      </div>
+      <span class="expo-role">Criticism + Statement</span>
+    </div>
+
+    <div class="expo-item">
+      <span class="expo-year">2025</span>
+      <div>
+        <div class="expo-title">A Swell Within</div>
+        <div class="expo-venue">Park Yubin &nbsp;·&nbsp; Gallery Gaenaree</div>
+      </div>
+      <span class="expo-role">Statement</span>
+    </div>
+
+    <div class="expo-item">
+      <span class="expo-year">2025</span>
+      <div>
+        <div class="expo-title">Nanjido·Meta-Vox 40: All That Is Solid Melts into Air</div>
+        <div class="expo-venue">Total Museum</div>
+      </div>
+      <span class="expo-role">Archive Research</span>
+    </div>
+
+    <div class="expo-item">
+      <span class="expo-year">2026</span>
+      <div>
+        <div class="expo-title">Mimicking Eternity</div>
+        <div class="expo-venue">Lee Yeju &nbsp;·&nbsp; Studiya Gallery</div>
+      </div>
+      <span class="expo-role">Statement</span>
+    </div>
+
+    <div class="expo-item">
+      <span class="expo-year">2026</span>
+      <div>
+        <div class="expo-title">Variable</div>
+        <div class="expo-venue">Kim Kiwoong et al. &nbsp;·&nbsp; Yangja Space</div>
+      </div>
+      <span class="expo-role">Statement</span>
+    </div>
+
+    <div class="expo-item">
+      <span class="expo-year">2026</span>
+      <div>
+        <div class="expo-title">Self-Clipper</div>
+        <div class="expo-venue">Kim Hyebeen et al. &nbsp;·&nbsp; Art Space Bangdo</div>
+      </div>
+      <span class="expo-role">Curator</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CULTURAL ACTIVITIES -->
+<section id="cultural">
+  <div class="section-label">Cultural Activities</div>
+  <div class="act-list reveal">
+    <div class="act-item">
+      <span class="act-year">2023–</span>
+      <span class="act-desc">Independent Philosophy Class — Lecturer in Philosophy</span>
+    </div>
+    <div class="act-item">
+      <span class="act-year">2023–24</span>
+      <span class="act-desc">Artnextdoor: AND Club — Art Talks &amp; Exhibition Essays</span>
+    </div>
+    <div class="act-item">
+      <span class="act-year">2024</span>
+      <span class="act-desc">Dear.A.magazine: "A Letter from A" Conference — Lecture on Art Theory</span>
+    </div>
+    <div class="act-item">
+      <span class="act-year">2025</span>
+      <span class="act-desc">K-Culture Powerhouse Committee, Visual Arts Division — Committee Member</span>
+    </div>
+    <div class="act-item">
+      <span class="act-year">2025</span>
+      <span class="act-desc">Special Advisory Group on Culture and Arts — Head of Culture &amp; Arts Division, 21st Presidential Election</span>
+    </div>
+    <div class="act-item">
+      <span class="act-year">2026</span>
+      <span class="act-desc">MBN·KNU Digital Heritage Curator ESG Program — Participant</span>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-label">Publications</div>
+  <div class="pub-list reveal">
+    <div class="pub-item">
+      <span class="pub-year">2024</span>
+      <div>
+        <div class="pub-title">The Effects of Free Will Belief on Judgment of Punishment — Focusing on the Moderated Mediating Effects of Uncertainty in Criminal Intent and Perception of Responsibility</div>
+        <div class="pub-meta">Master's Thesis &nbsp;·&nbsp; CAU</div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <span class="pub-year">2025</span>
+      <div>
+        <div class="pub-title">The Colonization of the Lifeworld in Contemporary Society — Focusing on Jürgen Habermas</div>
+        <div class="pub-meta">Master's Thesis &nbsp;·&nbsp; SGU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <div class="edu-grid reveal">
+    <div class="edu-item">
+      <div class="edu-degree">Ph.D. Student — Art Studies</div>
+      <div class="edu-school">SKKU &nbsp;·&nbsp; 2025–Present</div>
+      <div class="edu-focus">Media &amp; Social Structure</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">M.A. — Philosophy</div>
+      <div class="edu-school">SGU &nbsp;·&nbsp; 2023–2025</div>
+      <div class="edu-focus">Metaphysics &amp; Social Structure</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">M.S. — Psychology</div>
+      <div class="edu-school">CAU &nbsp;·&nbsp; 2021–2024</div>
+      <div class="edu-focus">Criminality &amp; Free Will</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">B.A. — Police Administration</div>
+      <div class="edu-school">OSU &nbsp;·&nbsp; 2013–2021</div>
+      <div class="edu-focus">Criminality</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-name reveal">
+    Let's<br><em>connect.</em>
+  </div>
+  <div class="contact-info reveal">
+    <div class="contact-line">
+      <span class="contact-lbl">Email</span>
+      <a href="mailto:lightman031@naver.com">lightman031@naver.com</a>
+    </div>
+    <div class="contact-line">
+      <span class="contact-lbl">Location</span>
+      <span>Seoul, South Korea</span>
+    </div>
+    <div class="contact-line">
+      <span class="contact-lbl">Field</span>
+      <span>Art Criticism · Curating · Research</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Lee Seungjune</span>
+  <span>Ph.D. Student in Art Studies, SKKU</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Stagger writing items on reveal
+  const grid = document.querySelector('#writings .grid');
+  if (grid) {
+    const gridObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        document.querySelectorAll('.writing-item').forEach((item, i) => {
+          item.style.opacity = 0;
+          item.style.transition = `opacity 0.4s ease ${i * 0.04}s, transform 0.4s ease ${i * 0.04}s`;
+          item.style.transform = 'translateY(10px)';
+          setTimeout(() => {
+            item.style.opacity = 1;
+            item.style.transform = 'translateY(0)';
+          }, 100 + i * 40);
+        });
+        gridObserver.unobserve(grid);
+      }
+    }, { threshold: 0.05 });
+    gridObserver.observe(grid);
+  }
+</script>
+</body>
+</html>
